@@ -46,10 +46,20 @@ oracle passwords. Lab TLS certificates are under each git-ignored
 
 Evan is moving the Wazuh development and test containers and their data off
 the Windows desktop to a Linux dev server, staged through a share on the
-Synology NAS. The status of that move is recorded below by the session
-doing it.
+Synology NAS. Evan chose copy only: the desktop keeps its stacks (stopped)
+until the server works.
 
-- Status: not started. See the next update.
+- 2026-12-22/23: exported. Every Docker volume of the `single-node` and
+  `rulelanes-oracle` projects (18 volumes, about 27 GB, 2.9 GB compressed),
+  checksums verified by reading back from the share; the lab folders
+  including their git-ignored parts; the Wazuh image digests; private notes.
+  The share has a README and a `restore.sh` that recreates the volumes with
+  Compose labels so `docker compose -p single-node` adopts them.
+- The live indexer's data volume held only about 5 MB: alert history on
+  the desktop was small, so expect a near-empty dashboard after restore.
+- Next: Evan copies the export to the dev server; restore and start the
+  stacks there; point UniFi SIEM syslog at the server; then remove the
+  desktop's stacks.
 
 ## Where to pick up
 
